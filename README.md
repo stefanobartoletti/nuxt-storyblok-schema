@@ -96,6 +96,7 @@ Images are from [Unsplash](https://unsplash.com/license) via [Lorem Picsum](http
 - **`asBlok()`:** the SDK's blok type has no `null`, but the API returns `null` for empty fields. The cast only reconciles the types.
 - **`button`:** rendered by `ButtonLink.vue`, because `<StoryblokComponent>` would resolve the name `button` to the native element.
 - **Rich text links:** the default renderer emits story links as relative hrefs ([monoblok#146](https://github.com/storyblok/monoblok/issues/146)), so `RichtextLink.vue` routes them like `resolveLink`.
+- **Accessibility checker:** [`@storyblok/accessibility-checker`](https://www.storyblok.com/docs/libraries/js/accessibility-checker) answers the Visual Editor's **A11y** tab (open a story, **A11Y**, **Check story**) with axe-core findings, linked to their block. `app/plugins/storyblok-accessibility-checker.client.ts` loads it on `draft` builds only, and axe-core only downloads when a check runs. Findings cover the whole page, layout included, and every editor in the space sees them. To drop it, delete the plugin and `pnpm remove @storyblok/accessibility-checker`.
 - **`STORYBLOK_VERSION`:** read at build time. To change it on an already-built server, set `NUXT_PUBLIC_STORYBLOK_VERSION`.
 
 ## Scripts

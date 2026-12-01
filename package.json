@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",
+    "@storyblok/accessibility-checker": "^0.2.0",
     "@storyblok/nuxt": "^11.3.2",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
