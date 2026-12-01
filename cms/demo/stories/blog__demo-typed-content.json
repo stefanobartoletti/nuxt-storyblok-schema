@@ -1,17 +1,19 @@
 {
-  "name": "Defining a Storyblok schema in code",
+  "name": "[Demo] Typed content from the schema",
   "parent_id": 224882491264764,
-  "group_id": "6f3ecd84-5c3c-4d3b-adc8-c5fe0dced197",
+  "group_id": "2a0711df-c934-43b4-86ee-21ecc4b09bf9",
   "alternates": [],
   "deleted_at": null,
   "sort_by_date": null,
-  "tag_list": [],
-  "id": 224882492423933,
-  "uuid": "c05ee8cd-8005-48b6-abde-e6f345e107b3",
+  "tag_list": [
+    "demo"
+  ],
+  "id": 224882493484799,
+  "uuid": "08748b0b-06c7-4357-a2ba-78bebf69320e",
   "is_folder": false,
   "content": {
-    "_uid": "dd062ce2-05dc-4bc7-97f3-6e0b7dfcf145",
-    "title": "Defining a Storyblok schema in code",
+    "_uid": "ffb1c4b0-1c9c-46a2-960c-eb4514e3e652",
+    "title": "[Demo] Typed content from the schema",
     "content": {
       "type": "doc",
       "content": [
@@ -19,7 +21,7 @@
           "type": "paragraph",
           "content": [
             {
-              "text": "Why the block schema belongs in the repository, next to the components that render it.",
+              "text": "How the same definitions give every Vue component a fully typed blok prop.",
               "type": "text"
             }
           ]
@@ -129,9 +131,9 @@
         {
           "type": "image",
           "attrs": {
-            "id": 224882453939625,
-            "alt": "A quiet landscape",
-            "src": "https://a.storyblok.com/f/295527778966535/1600x900/cb81585969/post-schema.jpg",
+            "id": 224882459940266,
+            "alt": "An abstract detail",
+            "src": "https://a.storyblok.com/f/295527778966535/1600x900/70b115372d/demo-post-types.jpg",
             "title": "",
             "source": "",
             "copyright": "",
@@ -169,35 +171,35 @@
           "type": "paragraph",
           "content": [
             {
-              "text": "This post is sample content, created through the Management API.",
-              "type": "text"
+              "type": "text",
+              "text": "This post is demo content, like every post titled \"[Demo]\". Delete it in Storyblok once you no longer need it, along with its image in the Demo asset folder."
             }
           ]
         }
       ]
     },
-    "summary": "Why the block schema belongs in the repository, next to the components that render it.",
+    "summary": "How the same definitions give every Vue component a fully typed blok prop.",
     "component": "blog-post",
     "seo_image": null,
     "seo_title": "",
     "cover_image": {
-      "id": 224882453939625,
-      "alt": "A quiet landscape",
+      "id": 224882459940266,
+      "alt": "An abstract detail",
       "name": "",
       "focus": "",
       "title": "",
-      "filename": "https://a.storyblok.com/f/295527778966535/1600x900/cb81585969/post-schema.jpg",
+      "filename": "https://a.storyblok.com/f/295527778966535/1600x900/70b115372d/demo-post-types.jpg",
       "copyright": "",
       "fieldtype": "asset",
       "meta_data": {}
     },
-    "published_at": "2026-09-05 00:00",
+    "published_at": "2026-09-15 00:00",
     "seo_description": ""
   },
   "published": true,
-  "slug": "schema-in-code",
+  "slug": "demo-typed-content",
   "path": null,
-  "full_slug": "blog/schema-in-code",
+  "full_slug": "blog/demo-typed-content",
   "default_root": null,
   "disble_fe_editor": false,
   "disable_fe_editor": false,
@@ -231,7 +233,7 @@
   "space_role_ids": [],
   "translated_slugs": [],
   "localized_paths": [],
-  "position": 0,
+  "position": -10,
   "translated_stories": [],
   "can_not_view": false,
   "is_scheduled": null,

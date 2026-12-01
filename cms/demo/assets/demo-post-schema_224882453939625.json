@@ -1,13 +1,11 @@
 {
   "id": 224882453939625,
   "alt": "A quiet landscape",
-  "asset_folder_id": null,
-  "content_length": 134260,
+  "asset_folder_id": 28617687133833,
   "content_type": "image/jpeg",
   "copyright": null,
-  "expire_at": null,
   "ext_id": null,
-  "filename": "https://a.storyblok.com/f/295527778966535/1600x900/cb81585969/post-schema.jpg",
+  "filename": "https://a.storyblok.com/f/295527778966535/1600x900/cb81585969/demo-post-schema.jpg",
   "focus": null,
   "internal_tag_ids": [],
   "is_private": false,
@@ -15,13 +13,9 @@
   "meta_data": {
     "size": "1600x900"
   },
-  "publish_at": null,
-  "short_filename": "post-schema.jpg",
+  "short_filename": "demo-post-schema.jpg",
   "source": null,
   "space_id": 295527778966535,
   "title": null,
-  "created_at": "2026-09-28T10:49:02.854Z",
-  "updated_at": "2026-09-28T10:49:04.555Z",
-  "deleted_at": null,
   "internal_tags_list": []
 }

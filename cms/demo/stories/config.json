@@ -9,14 +9,7 @@
   "id": 224883083925162,
   "uuid": "dc931940-7d64-4ff9-9a51-75148fdd058f",
   "is_folder": true,
-  "content": {
-    "body": [],
-    "component": "page",
-    "content_types": [
-      "settings"
-    ],
-    "lock_subfolders_content_types": false
-  },
+  "content": {},
   "published": false,
   "slug": "config",
   "path": null,

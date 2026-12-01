@@ -1,17 +1,19 @@
 {
-  "name": "Editing with the Visual Editor",
+  "name": "[Demo] Editing with the Visual Editor",
   "parent_id": 224882491264764,
   "group_id": "38a2c871-c4f0-4463-ae20-09e76a3eafda",
   "alternates": [],
   "deleted_at": null,
   "sort_by_date": null,
-  "tag_list": [],
+  "tag_list": [
+    "demo"
+  ],
   "id": 224882495426304,
   "uuid": "b75a10f2-8237-400e-97ba-5e7258601013",
   "is_folder": false,
   "content": {
     "_uid": "6c51cc31-e905-414a-953e-43bc1567b60b",
-    "title": "Editing with the Visual Editor",
+    "title": "[Demo] Editing with the Visual Editor",
     "content": {
       "type": "doc",
       "content": [
@@ -131,7 +133,7 @@
           "attrs": {
             "id": 224882466616747,
             "alt": "A city view",
-            "src": "https://a.storyblok.com/f/295527778966535/1600x900/979f492a94/post-editor.jpg",
+            "src": "https://a.storyblok.com/f/295527778966535/1600x900/979f492a94/demo-post-editor.jpg",
             "title": "",
             "source": "",
             "copyright": "",
@@ -169,8 +171,8 @@
           "type": "paragraph",
           "content": [
             {
-              "text": "This post is sample content, created through the Management API.",
-              "type": "text"
+              "type": "text",
+              "text": "This post is demo content, like every post titled \"[Demo]\". Delete it in Storyblok once you no longer need it, along with its image in the Demo asset folder."
             }
           ]
         }
@@ -186,7 +188,7 @@
       "name": "",
       "focus": "",
       "title": "",
-      "filename": "https://a.storyblok.com/f/295527778966535/1600x900/979f492a94/post-editor.jpg",
+      "filename": "https://a.storyblok.com/f/295527778966535/1600x900/979f492a94/demo-post-editor.jpg",
       "copyright": "",
       "fieldtype": "asset",
       "meta_data": {}
@@ -195,9 +197,9 @@
     "seo_description": ""
   },
   "published": true,
-  "slug": "visual-editor",
+  "slug": "demo-visual-editor",
   "path": null,
-  "full_slug": "blog/visual-editor",
+  "full_slug": "blog/demo-visual-editor",
   "default_root": null,
   "disble_fe_editor": false,
   "disable_fe_editor": false,

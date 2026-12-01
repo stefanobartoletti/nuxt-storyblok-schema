@@ -16,8 +16,8 @@
     "schema:typecheck": "tsc --noEmit -p cms/tsconfig.json",
     "schema:push": "storyblok schema push ./cms/src/schemaTypes/index.ts",
     "schema:diff": "storyblok schema push ./cms/src/schemaTypes/index.ts --dry-run",
-    "sample-content:pull": "node sample-content/sync.mjs pull",
-    "sample-content:push": "node sample-content/sync.mjs push"
+    "space:setup": "jiti scripts/space/setup.ts",
+    "demo:check": "jiti scripts/demo/check.ts"
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",
@@ -35,6 +35,7 @@
     "@stefanobartoletti/eslint-config": "^6.3.2",
     "@storyblok/schema": "^0.8.0",
     "eslint": "^10.15.0",
+    "jiti": "^2.7.0",
     "storyblok": "4.27.1",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"

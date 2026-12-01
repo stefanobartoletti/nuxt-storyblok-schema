@@ -225,6 +225,9 @@ importers:
       eslint:
         specifier: ^10.15.0
         version: 10.15.0(jiti@2.7.0)(supports-color@10.2.2)
+      jiti:
+        specifier: ^2.7.0
+        version: 2.7.0
       storyblok:
         specifier: 4.27.1
         version: 4.27.1(@types/node@26.6.6)(magicast@0.5.5)

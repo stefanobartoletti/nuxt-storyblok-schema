@@ -57,37 +57,36 @@ To add a block:
 ## Getting started
 
 1. Install dependencies: `pnpm install`
-2. Copy `.env.example` to `.env` and fill in the space ID, a preview access token and the region.
-3. Log in to the CLI and push the schema:
+2. Copy `.env.example` to `.env` and fill in the space ID, a preview access token and the region. Use a new space.
+3. Log in to the CLI and set up the space:
 
    ```sh
    pnpm storyblok login
-   pnpm schema:diff
-   pnpm schema:push --delete   # --delete removes the blueprint's teaser/grid/feature blocks
+   pnpm space:setup
    ```
 
-4. Load the sample content (see [Sample content](#sample-content)):
+   It lists what it will change and asks first: it pushes the schema, replacing Storyblok's sample `page` block, deletes the sample Home story and the `teaser`, `grid` and `feature` blocks, sets the Visual Editor's preview URL to `https://localhost:3000/`, and loads the [demo content](#demo-content) as drafts. `--dry-run` only lists the changes.
 
-   ```sh
-   pnpm sample-content:push
-   ```
-
-5. Generate a local certificate. The Visual Editor needs HTTPS, and this step needs [mkcert](https://github.com/FiloSottile/mkcert) installed:
+4. Generate a local certificate. The Visual Editor needs HTTPS, and this step needs [mkcert](https://github.com/FiloSottile/mkcert) installed:
 
    ```sh
    pnpm mkcert
    ```
 
-6. Start the dev server with `pnpm dev`. Then, in Storyblok, go to **Settings > Visual Editor** and set the preview URL to `https://localhost:3000/`.
+5. Start the dev server with `pnpm dev`, and open any story in Storyblok to edit it in the Visual Editor.
 
-## Sample content
+`space:setup` is safe to run on a space that already has content or a schema of its own: it stops if the schema differs from the code in any other way than Storyblok's samples, never deletes a sample block that content still uses, keeps a preview URL someone already set, and loads the demo only into an empty space.
 
-`sample-content/` is a dump of a demo space made with the Storyblok CLI: pages, blog posts, the settings story, and their images. It's example content to see every block in use, not part of the app.
+## Demo content
 
-- `pnpm sample-content:push` uploads the images, then creates and publishes the stories in the space set in `.env`. It's meant for a fresh space: running it twice uploads the images twice.
-- `pnpm sample-content:pull` replaces the dump with the current content of the space in `.env`, stripping author details and preview tokens.
+`cms/demo/` holds content for a new space, so every block is in use from the first `pnpm dev`. It has two parts:
 
-Images are from [Unsplash](https://unsplash.com/license) via [Lorem Picsum](https://picsum.photos), by Davide Ragusa, Jonas Eriksson, Sebastien Gabriel, Kimberly Richards, Ruxandra Mateiu and Danka & Peter.
+- **Base content**: the home, about and blog pages, the site settings and the folders. The site needs it to run: edit it, don't delete it.
+- **[Demo] posts**: the blog posts titled "[Demo]" and tagged `demo`, with their images in the `Demo` asset folder. Each one explains a feature of the starter. Delete them in Storyblok when you no longer need them.
+
+`space:setup` loads it as drafts, which `STORYBLOK_VERSION="draft"` shows. `pnpm space:setup --publish` publishes it too, but a space in development mode allows only 3 publishes a day.
+
+`pnpm demo:check` validates `cms/demo/` against the schema, offline. Once the content is loaded, the folder can be deleted.
 
 ## Notes
 
@@ -108,5 +107,6 @@ Images are from [Unsplash](https://unsplash.com/license) via [Lorem Picsum](http
 | `pnpm typecheck` | Type-check the Nuxt app and the schema |
 | `pnpm lint` / `pnpm lint:fix` | Lint, or lint and auto-fix |
 | `pnpm schema:diff` / `pnpm schema:push` | Compare the schema with the space, or apply it |
-| `pnpm sample-content:push` / `pnpm sample-content:pull` | Load the sample content into a space, or refresh it from one |
+| `pnpm space:setup` | Set up a new space: schema, preview URL and demo content |
+| `pnpm demo:check` | Validate the demo content against the schema |
 | `pnpm mkcert` | Generate the local HTTPS certificate |
