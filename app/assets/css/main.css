@@ -3,10 +3,10 @@
 
 /* Design tokens. The fonts are self-hosted at build time by @nuxt/fonts (see nuxt.config.ts). */
 @theme {
-  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
 
-  --leading-display: 0.92;
+  --leading-display: 0.95;
   --tracking-display: -0.02em;
 
   --color-paper: #f6f7f9;
@@ -36,11 +36,10 @@
   }
 }
 
-/* Headlines: the sans narrowed, so large sizes read as a display face */
+/* Headlines: the sans in heavy weight, like a newspaper headline */
 @utility font-display {
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-stretch: 78%;
+  font-weight: 750;
 }
 
 /* One page width and gutter, shared by header, sections, posts and footer */
@@ -106,8 +105,7 @@
 
   :where(h1, h2, h3, h4) {
     font-family: var(--font-sans);
-    font-weight: 600;
-    font-stretch: 85%;
+    font-weight: 700;
     letter-spacing: -0.015em;
   }
 

@@ -15,17 +15,8 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       {
-        name: 'Bricolage Grotesque',
-        weights: ['400 700'],
-        // Optical size and width: the display style narrows the headlines
-        variableAxis: {
-          opsz: [
-            { min: 12, max: 96 },
-          ],
-          wdth: [
-            { min: 75, max: 100 },
-          ],
-        },
+        name: 'Archivo',
+        weights: ['400 800'],
       },
       {
         name: 'Source Serif 4',
