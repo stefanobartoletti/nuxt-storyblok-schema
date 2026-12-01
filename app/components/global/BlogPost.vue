@@ -1,21 +1,27 @@
 <template>
-  <article v-editable="blok" class="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-16">
-    <header class="flex flex-col gap-4">
-      <time :datetime="blok.published_at" class="text-sm text-slate-500">{{ useFormatDate(blok.published_at) }}</time>
-      <h1 class="text-4xl font-bold">{{ blok.title }}</h1>
-      <p class="text-lg text-slate-600">{{ blok.summary }}</p>
+  <article v-editable="blok" class="container-page py-16 md:py-24">
+    <header class="max-w-4xl">
+      <time :datetime="blok.published_at" class="text-sm text-muted">{{ useFormatDate(blok.published_at) }}</time>
+      <h1 class="mt-4 font-display text-[clamp(2.75rem,7vw,6rem)] leading-display tracking-display text-balance">
+        {{ blok.title }}
+      </h1>
+      <p v-if="blok.summary" class="mt-6 max-w-2xl font-serif text-xl leading-relaxed text-muted md:text-2xl md:leading-relaxed">
+        {{ blok.summary }}
+      </p>
     </header>
 
     <NuxtImg
       v-if="blok.cover_image?.filename"
       :src="blok.cover_image.filename"
       :alt="blok.cover_image.alt || ''"
-      width="1200"
-      class="aspect-video w-full rounded object-cover"
+      width="1600"
+      class="mt-12 aspect-video w-full rounded object-cover md:mt-16"
     />
 
-    <div class="prose max-w-none">
-      <StoryblokRichText :document="blok.content" :components="richtextComponents" />
+    <div class="mt-12 md:mt-16 md:grid md:grid-cols-12">
+      <div class="prose-editorial prose prose-lg max-w-[65ch] md:col-span-8 md:col-start-5">
+        <StoryblokRichText :document="blok.content" :components="richtextComponents" />
+      </div>
     </div>
   </article>
 </template>

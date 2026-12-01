@@ -1,22 +1,25 @@
 <template>
-  <NuxtLink :to="`/${post.full_slug}`" class="group">
-    <article class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition group-hover:-translate-y-1 group-hover:shadow-lg">
+  <NuxtLink :to="`/${post.full_slug}`" class="group block">
+    <article class="grid gap-5 py-8 sm:grid-cols-[1fr_10rem] sm:gap-10">
+      <div>
+        <time v-if="post.content.published_at" :datetime="post.content.published_at" class="text-sm text-muted">
+          {{ useFormatDate(post.content.published_at) }}
+        </time>
+        <h3 class="mt-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-display tracking-display text-balance transition-colors group-hover:text-accent">
+          {{ post.content.title }}
+        </h3>
+        <p v-if="post.content.summary" class="mt-2 max-w-[60ch] font-serif text-[1.0625rem] leading-relaxed text-muted">
+          {{ post.content.summary }}
+        </p>
+      </div>
       <NuxtImg
         v-if="post.content.cover_image?.filename"
         :src="post.content.cover_image.filename"
         :alt="post.content.cover_image.alt || ''"
-        width="600"
+        width="320"
         loading="lazy"
-        class="aspect-video w-full object-cover"
+        class="row-start-1 aspect-4/3 w-full rounded object-cover sm:col-start-2"
       />
-      <div class="flex flex-1 flex-col gap-3 p-6">
-        <time v-if="post.content.published_at" :datetime="post.content.published_at" class="text-sm text-slate-500">
-          {{ useFormatDate(post.content.published_at) }}
-        </time>
-        <h3 class="text-xl font-semibold group-hover:underline">{{ post.content.title }}</h3>
-        <p v-if="post.content.summary" class="text-slate-600">{{ post.content.summary }}</p>
-        <span class="mt-auto pt-2 text-sm font-medium">Read more →</span>
-      </div>
     </article>
   </NuxtLink>
 </template>

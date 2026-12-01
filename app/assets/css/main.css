@@ -1,2 +1,142 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+
+/* Design tokens. The fonts are self-hosted at build time by @nuxt/fonts (see nuxt.config.ts). */
+@theme {
+  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+
+  --leading-display: 0.92;
+  --tracking-display: -0.02em;
+
+  --color-paper: #f6f7f9;
+  --color-ink: #16181d;
+  --color-muted: #5a6070;
+  --color-line: #d6dae2;
+  --color-accent: #2b3bd6;
+  --color-accent-strong: #1e2ba8;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+}
+
+/* Headlines: the sans narrowed, so large sizes read as a display face */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 78%;
+}
+
+/* One page width and gutter, shared by header, sections, posts and footer */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.5rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0.7rem 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+}
+
+@utility btn-solid {
+  background-color: var(--color-accent);
+  color: white;
+
+  &:hover {
+    background-color: var(--color-accent-strong);
+  }
+}
+
+@utility btn-outline {
+  border-color: var(--color-ink);
+
+  &:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/* Rich text: serif body, sans headings, the palette's colours (unlayered, so it wins over .prose) */
+.prose-editorial {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-muted);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-muted);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+  font-family: var(--font-serif);
+  line-height: 1.7;
+
+  :where(h1, h2, h3, h4) {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-stretch: 85%;
+    letter-spacing: -0.015em;
+  }
+
+  :where(blockquote) {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.25em;
+    line-height: 1.5;
+  }
+
+  :where(a) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  :where(img) {
+    border-radius: 4px;
+  }
+
+  :where(code) {
+    border-radius: 3px;
+    background-color: color-mix(in srgb, var(--color-line) 55%, transparent);
+    padding: 0.1em 0.35em;
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+
+  :where(code)::before,
+  :where(code)::after {
+    content: none;
+  }
+}

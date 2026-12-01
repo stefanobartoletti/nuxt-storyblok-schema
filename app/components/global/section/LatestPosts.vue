@@ -1,13 +1,21 @@
 <template>
-  <section v-editable="blok">
-    <div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
-      <h2 v-if="blok.title" class="text-3xl font-bold">{{ blok.title }}</h2>
-      <div v-if="posts.length" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <BlogPostCard v-for="post in posts" :key="post.uuid" :post="post" />
-      </div>
-      <p v-else>No posts found.</p>
-      <div v-if="blok.buttons?.length" class="flex gap-2">
-        <ButtonLink v-for="button in blok.buttons" :key="button._uid" :button="button" />
+  <section v-editable="blok" class="border-b border-line last:border-b-0">
+    <div class="container-page grid gap-10 py-16 md:grid-cols-12 md:py-24">
+      <h2 v-if="blok.title" class="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-display tracking-display text-balance md:col-span-4">
+        {{ blok.title }}
+      </h2>
+      <div class="md:col-span-8 md:col-start-5">
+        <ul v-if="posts.length" class="divide-y divide-line border-y border-line">
+          <li v-for="post in posts" :key="post.uuid">
+            <BlogPostCard :post="post" />
+          </li>
+        </ul>
+        <p v-else class="font-serif text-lg text-muted">
+          No posts yet. Blog posts you create in Storyblok are listed here.
+        </p>
+        <div v-if="blok.buttons?.length" class="mt-10 flex flex-wrap gap-3">
+          <ButtonLink v-for="button in blok.buttons" :key="button._uid" :button="button" />
+        </div>
       </div>
     </div>
   </section>
@@ -35,6 +43,8 @@ const { data: posts } = await useAsyncData(
     })
     return data.stories as Story<Content<'blog-post'>>[]
   },
-  { default: () => [] },
+  {
+    default: () => [],
+  },
 )
 </script>

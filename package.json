@@ -20,6 +20,7 @@
     "demo:check": "jiti scripts/demo/check.ts"
   },
   "dependencies": {
+    "@nuxt/fonts": "^1.2.2",
     "@nuxt/image": "^2.2.1",
     "@storyblok/accessibility-checker": "^0.2.0",
     "@storyblok/nuxt": "^11.3.2",

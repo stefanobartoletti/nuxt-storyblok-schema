@@ -1,8 +1,8 @@
 <template>
-  <div class="flex min-h-screen flex-col text-slate-900">
+  <div class="flex min-h-screen flex-col">
     <SiteHeader />
 
-    <slot></slot>
+    <slot />
 
     <SiteFooter />
   </div>

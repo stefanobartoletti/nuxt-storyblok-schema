@@ -4,11 +4,36 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
+    '@nuxt/fonts',
     '@nuxt/image',
     '@storyblok/nuxt',
   ],
 
   css: ['~/assets/css/main.css'],
+
+  // Families come from `main.css`; this only picks the faces to download and self-host
+  fonts: {
+    families: [
+      {
+        name: 'Bricolage Grotesque',
+        weights: ['400 700'],
+        // Optical size and width: the display style narrows the headlines
+        variableAxis: {
+          opsz: [
+            { min: 12, max: 96 },
+          ],
+          wdth: [
+            { min: 75, max: 100 },
+          ],
+        },
+      },
+      {
+        name: 'Source Serif 4',
+        weights: [400, 600],
+        styles: ['normal', 'italic'],
+      },
+    ],
+  },
 
   storyblok: {
     accessToken: process.env.STORYBLOK_DELIVERY_API_TOKEN,

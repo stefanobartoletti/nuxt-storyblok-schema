@@ -1,11 +1,15 @@
 <template>
   <NuxtLayout>
-    <main class="mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <p class="text-6xl font-bold">{{ error?.status }}</p>
-      <p class="text-xl">{{ error?.message }}</p>
-      <button class="mt-4 rounded bg-slate-900 px-4 py-2 text-white" @click="clearError({ redirect: '/' })">
-        Go to homepage
-      </button>
+    <main class="container-page flex flex-1 flex-col justify-center py-24">
+      <p class="font-display text-[clamp(6rem,20vw,14rem)] leading-none tracking-display text-accent">
+        {{ error?.status }}
+      </p>
+      <p class="mt-6 max-w-xl font-serif text-xl leading-relaxed text-muted md:text-2xl">{{ error?.message }}</p>
+      <div class="mt-10">
+        <button type="button" class="btn btn-solid" @click="clearError({ redirect: '/' })">
+          Go to the homepage
+        </button>
+      </div>
     </main>
   </NuxtLayout>
 </template>
