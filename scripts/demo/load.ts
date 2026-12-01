@@ -2,7 +2,7 @@
 // their images) into the space, through the Storyblok CLI.
 
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, readdirSync, renameSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -16,6 +16,43 @@ const cli = (...command: string[]) => {
   const result = spawnSync('pnpm', ['exec', 'storyblok', ...command], { stdio: 'inherit' })
   if (result.status !== 0) {
     throw new Error(`storyblok ${command[0]} ${command[1]} failed`)
+  }
+}
+
+/**
+ * Points rich text images at the uploaded copies. `stories push` maps asset fields through
+ * the asset manifest, but not the `src` of an image inside rich text, which would keep
+ * pointing at the space the demo was made in.
+ */
+function mapRichtextImages(work: string) {
+  const manifest = join(work, 'assets/demo/manifest.jsonl')
+  if (!existsSync(manifest)) {
+    return
+  }
+  const assets = new Map<string, { id: number, filename: string }>()
+  for (const line of readFileSync(manifest, 'utf8').split('\n').filter(Boolean)) {
+    const entry = JSON.parse(line)
+    assets.set(entry.old_filename, { id: entry.new_id, filename: entry.new_filename })
+  }
+
+  const visit = (node: any) => {
+    if (Array.isArray(node)) {
+      node.forEach(visit)
+    }
+    else if (node && typeof node === 'object') {
+      const asset = node.type === 'image' && assets.get(node.attrs?.src)
+      if (asset) {
+        node.attrs.id = asset.id
+        node.attrs.src = asset.filename
+      }
+      Object.values(node).forEach(visit)
+    }
+  }
+  const dir = join(work, 'stories/demo')
+  for (const file of readdirSync(dir).filter(name => name.endsWith('.json'))) {
+    const story = JSON.parse(readFileSync(join(dir, file), 'utf8'))
+    visit(story.content)
+    writeFileSync(join(dir, file), JSON.stringify(story))
   }
 }
 
@@ -41,6 +78,7 @@ export async function loadDemo(publish: boolean) {
       console.log(`Reused ${reused} images already in the space, uploading ${total - reused}.`)
     }
     cli('assets', 'push', '--space', space!, '--from', 'demo', '--path', work, '--target', 'space')
+    mapRichtextImages(work)
     cli('stories', 'push', '--space', space!, '--from', 'demo', '--path', work, ...(publish
       ? ['--publish']
       : []))
