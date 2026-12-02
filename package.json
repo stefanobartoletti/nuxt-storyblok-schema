@@ -38,7 +38,7 @@
     "eslint": "^10.15.0",
     "jiti": "^2.7.0",
     "storyblok": "4.27.1",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vue-tsc": "^3.3.14"
   }
 }
