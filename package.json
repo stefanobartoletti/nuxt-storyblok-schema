@@ -2,7 +2,7 @@
   "name": "nuxt-storyblok-schema",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -26,18 +26,18 @@
     "@storyblok/nuxt": "^11.3.2",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.46",
-    "vue-router": "^5.5.1"
+    "vue-router": "^5.6.0"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@stefanobartoletti/eslint-config": "^6.3.2",
-    "@storyblok/schema": "^0.8.0",
-    "eslint": "^10.15.0",
+    "@storyblok/schema": "^0.10.0",
+    "eslint": "^10.16.0",
     "jiti": "^2.7.0",
-    "storyblok": "4.27.1",
+    "storyblok": "4.29.0",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   }
